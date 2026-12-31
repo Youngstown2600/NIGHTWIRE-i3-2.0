@@ -1,0 +1,9 @@
+#!/bin/sh
+base="$HOME/.config/nightwire"
+if command -v python3 >/dev/null 2>&1; then
+    exec python3 "$base/bin/status.py"
+elif command -v i3status >/dev/null 2>&1; then
+    exec i3status -c "$base/theme/i3status.conf"
+else
+    while :; do date '+NIGHTWIRE | %a %Y-%m-%d %H:%M'; sleep 5; done
+fi

@@ -1,0 +1,26 @@
+! Scope settings to NIGHTWIRE's named xterm windows.
+nightwire*faceName: DejaVu Sans Mono
+nightwire*faceSize: 11
+nightwire*background: #10181c
+nightwire*foreground: #d9e9ec
+nightwire*cursorColor: #44e4a6
+nightwire*selectToClipboard: true
+nightwire*scrollBar: false
+nightwire*saveLines: 20000
+nightwire*internalBorder: 10
+nightwire*color0: #10181c
+nightwire*color1: #ff737c
+nightwire*color2: #44e4a6
+nightwire*color3: #ffb45e
+nightwire*color4: #75a9ef
+nightwire*color5: #cba0df
+nightwire*color6: #54c8e8
+nightwire*color7: #c3d4d9
+nightwire*color8: #5c747e
+nightwire*color9: #ff9ca3
+nightwire*color10: #8af5c7
+nightwire*color11: #ffd59b
+nightwire*color12: #a1c7ff
+nightwire*color13: #e2bcff
+nightwire*color14: #94e5f6
+nightwire*color15: #e5f6f1

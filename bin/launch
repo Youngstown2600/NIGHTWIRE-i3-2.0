@@ -1,0 +1,124 @@
+#!/bin/sh
+base="$HOME/.config/nightwire"
+has() { command -v "$1" >/dev/null 2>&1; }
+notice() {
+    if has notify-send; then notify-send "NIGHTWIRE" "$1" && return; fi
+    if has xmessage; then xmessage -center "$1" >/dev/null 2>&1 && return; fi
+    printf '%s\n' "$1" >&2
+}
+first() {
+    for exe do
+        if has "$exe"; then exec "$exe"; fi
+    done
+    notice "Application not installed or not in PATH."
+    exit 1
+}
+menu() {
+    if has rofi; then exec rofi -show drun -show-icons -theme "$base/theme/rofi.rasi"; fi
+    if has dmenu_run; then exec dmenu_run -fn 'DejaVu Sans Mono-11' -nb '#10181c' -nf '#d9e9ec' -sb '#1e3a38' -sf '#44e4a6'; fi
+    notice "Install rofi or dmenu for the application menu."; exit 1
+}
+ops() {
+    options='Control Center
+Terminal
+Browser
+Wireshark
+Tandem
+SIPHER
+TrunkMonkey
+MUX
+Citrix Workspace
+System monitor
+Audio mixer
+Display settings
+Media player
+Scratch terminal'
+    if has rofi; then chosen=$(printf '%s\n' "$options" | rofi -dmenu -i -p "OPS" -theme "$base/theme/rofi.rasi") || exit 0
+    elif has dmenu; then chosen=$(printf '%s\n' "$options" | dmenu -i -p "OPS" -nb '#10181c' -nf '#d9e9ec' -sb '#1e3a38' -sf '#44e4a6') || exit 0
+    else notice "Install rofi or dmenu."; exit 1; fi
+    case "$chosen" in
+      "Control Center") exec "$base/bin/control-center";;
+      Terminal) exec "$0" terminal;;
+      Browser) exec "$0" browser;;
+      Wireshark) first wireshark;;
+      Tandem) first "${NIGHTWIRE_TANDEM:-tandem}" Tandem;;
+      SIPHER) first "${NIGHTWIRE_SIPHER:-sipher}" SIPHER;;
+      TrunkMonkey) first "${NIGHTWIRE_TRUNKMONKEY:-trunkmonkey}" TrunkMonkey;;
+      MUX) first "${NIGHTWIRE_MUX:-mux}" MUX;;
+      'Citrix Workspace') first selfservice wfica;;
+      'System monitor') if has xterm; then
+          if has btop; then exec xterm -name nightwire -e btop; fi
+          if has htop; then exec xterm -name nightwire -e htop; fi
+          exec xterm -name nightwire -e top
+        fi; first x-terminal-emulator;;
+      'Audio mixer') first pavucontrol;;
+      'Display settings') first arandr;;
+      'Media player') first audacious vlc;;
+      'Scratch terminal')
+        if has xterm; then
+          # Existing scratch windows can be toggled with Super+-.
+          if i3-msg -t get_tree 2>/dev/null | grep -Eq '"instance"[[:space:]]*:[[:space:]]*"nightwire-scratch"'; then
+              exec i3-msg '[instance="nightwire-scratch"] scratchpad show'
+          fi
+          exec xterm -name nightwire-scratch -fa 'DejaVu Sans Mono' -fs 11 -bg '#10181c' -fg '#d9e9ec'
+        fi
+        notice "Install xterm for scratch terminal."; exit 1;;
+      *) exit 0;;
+    esac
+}
+case "${1:-menu}" in
+    terminal)
+      if has xterm; then exec xterm -name nightwire; fi
+      first x-terminal-emulator kitty alacritty xfce4-terminal;;
+    menu) menu;;
+    ops) ops;;
+    browser)
+      for exe in firefox firefox-esr chromium google-chrome brave-browser; do
+          if has "$exe"; then exec "$exe"; fi
+      done
+      notice "No browser detected."; exit 1;;
+    files) first thunar pcmanfm dolphin;;
+    help)
+      if has xterm; then exec xterm -name nightwire -geometry 95x38 -T "NIGHTWIRE // KEYS" -e less "$base/docs/KEYS.txt"; fi
+      if has xmessage; then exec xmessage -center -file "$base/docs/KEYS.txt"; fi
+      notice "Read $base/docs/KEYS.txt";;
+    lock)
+      if has i3lock; then exec i3lock -c 0c1217; fi
+      if has xsecurelock; then exec xsecurelock; fi
+      notice "Not locked: install i3lock or xsecurelock."; exit 1;;
+    volume-up|volume-down|volume-mute)
+      case "$1" in
+        volume-up) wp=5%+; pa=+5%; mix=+5%;;
+        volume-down) wp=5%-; pa=-5%; mix=-5%;;
+        volume-mute) wp=toggle; pa=toggle; mix=mute;;
+      esac
+      if has wpctl; then
+          if [ "$1" = volume-mute ]; then wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && exit 0
+          else wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ "$wp" && exit 0; fi
+      fi
+      if has pactl; then
+          if [ "$1" = volume-mute ]; then exec pactl set-sink-mute @DEFAULT_SINK@ "$pa"; fi
+          exec pactl set-sink-volume @DEFAULT_SINK@ "$pa"
+      fi
+      notice "No PipeWire/PulseAudio volume control detected."; exit 1;;
+    media-play|media-next|media-prev)
+      if has playerctl; then
+        case "$1" in media-play) exec playerctl play-pause;; media-next) exec playerctl next;; media-prev) exec playerctl previous;; esac
+      fi
+      notice "Install playerctl for media keys."; exit 1;;
+    brightness-up|brightness-down)
+      if has brightnessctl; then
+        if [ "$1" = brightness-up ]; then exec brightnessctl set +5%; else exec brightnessctl set 5%-; fi
+      fi
+      if has backlight; then
+        if [ "$1" = brightness-up ]; then exec backlight incr 5; else exec backlight decr 5; fi
+      fi
+      notice "No compatible brightness control detected."; exit 1;;
+    screenshot)
+      dir="$HOME/Pictures/Screenshots"; mkdir -p "$dir"
+      path="$dir/nightwire-$(date +%Y%m%d-%H%M%S).png"
+      if has maim; then exec maim -s "$path"; fi
+      if has scrot; then exec scrot -s "$path"; fi
+      notice "Install maim or scrot for screenshots."; exit 1;;
+    *) notice "Unknown action: $1"; exit 1;;
+esac

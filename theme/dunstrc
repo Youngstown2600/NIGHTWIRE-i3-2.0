@@ -1,0 +1,28 @@
+[global]
+    font = DejaVu Sans Mono 10
+    markup = full
+    format = "<b>%s</b>\n%b"
+    frame_width = 2
+    frame_color = "#263f45"
+    separator_color = frame
+    padding = 12
+    horizontal_padding = 12
+    origin = top-right
+    offset = 12x42
+    width = 360
+    notification_limit = 4
+    word_wrap = yes
+[urgency_low]
+    background = "#10181c"
+    foreground = "#92a8b0"
+    timeout = 4
+[urgency_normal]
+    background = "#142126"
+    foreground = "#e5f6f1"
+    frame_color = "#44e4a6"
+    timeout = 8
+[urgency_critical]
+    background = "#402a1e"
+    foreground = "#fff2df"
+    frame_color = "#ffb45e"
+    timeout = 0

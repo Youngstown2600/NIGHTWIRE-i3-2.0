@@ -1,0 +1,27 @@
+* {
+    bg: #10181c;
+    panel: #152329;
+    fg: #d9e9ec;
+    muted: #8aa0aa;
+    green: #44e4a6;
+    teal: #1e3a38;
+    background-color: transparent;
+    text-color: @fg;
+    font: "DejaVu Sans Mono 11";
+}
+window {
+    width: 540px;
+    border: 2px;
+    border-color: @green;
+    background-color: @bg;
+    padding: 16px;
+}
+mainbox { spacing: 12px; }
+inputbar { background-color: @panel; padding: 12px; spacing: 8px; children: [ prompt, entry ]; }
+prompt { text-color: @green; }
+entry { placeholder: "Type to search"; placeholder-color: @muted; }
+listview { lines: 8; columns: 1; spacing: 4px; scrollbar: false; }
+element { padding: 9px 12px; spacing: 8px; }
+element selected.normal { background-color: @teal; text-color: @green; }
+element-text { text-color: inherit; }
+element-icon { size: 20px; }

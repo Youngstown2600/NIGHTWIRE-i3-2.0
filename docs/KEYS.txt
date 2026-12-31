@@ -1,0 +1,27 @@
+NIGHTWIRE / KEYMAP                      SUPER = Windows key
+
+LAUNCH                                  WINDOW MANAGEMENT
+ Super+Enter    Terminal                 Super+h/j/k/l     Focus (vim)
+ Super+d        App launcher             Super+arrows      Focus
+ Super+p        Operations menu          +Shift            Move window
+ Super+w        Browser                  Super+b / v       Horizontal / vertical split
+ Super+e        File manager             Super+f           Fullscreen
+ Super+F1       This keymap              Super+s / t / u   Stack / tabs / split
+ Super+F2       Control Center
+ Super+Shift+x  Lock                     Super+Shift+Space Toggle floating
+ Print          Select screenshot        Super+Space       Focus tiled/floating
+                                         Super+Shift+q     Close window
+                                         Super+z           Cycle border style
+WORKSPACES
+ 1 TERM   2 WEB    3 CODE   4 NET        MODES
+ 5 VOICE  6 VDI    7 CHAT   8 LAB        Super+r           Resize mode (Esc to exit)
+ 9 MEDIA  0 FILES                        Super+g           Gaps mode, if supported
+ Super+NUMBER         Switch             Gaps: +/- adjust, 0 zero, 9 restore
+ Super+Shift+NUMBER   Move window
+ Super+Tab            Back/forth         SESSION
+ Super+o              Next monitor       Super+Shift+c     Reload
+ Super+Shift+o        Move workspace     Super+Shift+r     Restart i3
+ Super+-              Scratchpad toggle  Super+Shift+e     Confirm logout
+ Super+Shift+-        Hide to scratch    Super+m           Toggle bar visibility
+
+Audio and brightness keys work with compatible local tools.

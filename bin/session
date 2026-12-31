@@ -1,0 +1,12 @@
+#!/bin/sh
+# Only runs inside the NIGHTWIRE i3 session; no system-wide modifications.
+base="$HOME/.config/nightwire"
+if command -v feh >/dev/null 2>&1 && [ -r "$base/assets/nightwire.png" ]; then
+    feh --no-fehbg --bg-fill "$base/assets/nightwire.png" >/dev/null 2>&1 || :
+elif command -v xsetroot >/dev/null 2>&1; then
+    xsetroot -solid '#0c1217'
+fi
+if command -v xrdb >/dev/null 2>&1; then
+    xrdb -merge "$base/theme/Xresources"
+fi
+# Compositor and notification daemon are deliberately opt-in to avoid conflicts.

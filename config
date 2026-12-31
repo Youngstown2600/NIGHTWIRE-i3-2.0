@@ -1,0 +1,184 @@
+# NIGHTWIRE // i3 workstation profile
+# Target: i3 4.22+ (installer removes native gaps on older 4.x releases).
+set $mod Mod4
+set $nw ~/.config/nightwire
+font pango:DejaVu Sans Mono 10
+floating_modifier $mod
+focus_follows_mouse no
+mouse_warping none
+workspace_auto_back_and_forth yes
+focus_on_window_activation smart
+default_border normal 2
+default_floating_border normal 2
+hide_edge_borders none
+
+# NIGHTWIRE-GAPS
+gaps inner 9
+gaps outer 3
+smart_gaps off
+# END NIGHTWIRE-GAPS
+
+# surface / focused border / urgent
+# class                  border  background text    indicator child_border
+client.focused          #44e4a6 #162a27    #e5f6f1 #54c8e8   #44e4a6
+client.focused_inactive #263f45 #142126    #a4b7bc #263f45   #263f45
+client.unfocused        #263138 #11191e    #728791 #263138   #263138
+client.urgent           #ffb45e #402a1e    #fff2df #ffb45e   #ffb45e
+client.placeholder      #263138 #10181c    #a4b7bc #263138   #263138
+client.background       #0c1217
+
+set $ws1 "1:TERM"
+set $ws2 "2:WEB"
+set $ws3 "3:CODE"
+set $ws4 "4:NET"
+set $ws5 "5:VOICE"
+set $ws6 "6:VDI"
+set $ws7 "7:CHAT"
+set $ws8 "8:LAB"
+set $ws9 "9:MEDIA"
+set $ws10 "10:FILES"
+
+bindsym $mod+Return exec --no-startup-id $nw/bin/launch terminal
+bindsym $mod+d exec --no-startup-id $nw/bin/launch menu
+bindsym $mod+w exec --no-startup-id $nw/bin/launch browser
+bindsym $mod+e exec --no-startup-id $nw/bin/launch files
+bindsym $mod+p exec --no-startup-id $nw/bin/launch ops
+bindsym $mod+F1 exec --no-startup-id $nw/bin/launch help
+bindsym $mod+F2 exec --no-startup-id $nw/bin/control-center
+bindsym $mod+Shift+q kill
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+bindsym $mod+Shift+e exec --no-startup-id i3-nagbar -t warning -m "End your i3 session?" -B "Log out" "i3-msg exit"
+bindsym $mod+Shift+x exec --no-startup-id $nw/bin/launch lock
+
+# Vim navigation + arrow alternatives
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+bindsym $mod+b split h
+bindsym $mod+v split v
+bindsym $mod+f fullscreen toggle
+bindsym $mod+z border toggle
+bindsym $mod+s layout stacking
+bindsym $mod+t layout tabbed
+bindsym $mod+u layout toggle split
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+space focus mode_toggle
+bindsym $mod+a focus parent
+bindsym $mod+Shift+a focus child
+bindsym $mod+Tab workspace back_and_forth
+bindsym $mod+minus scratchpad show
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+m bar mode toggle
+bindsym $mod+Shift+o move workspace to output next
+bindsym $mod+o focus output next
+
+bindsym $mod+1 workspace $ws1
+bindsym $mod+2 workspace $ws2
+bindsym $mod+3 workspace $ws3
+bindsym $mod+4 workspace $ws4
+bindsym $mod+5 workspace $ws5
+bindsym $mod+6 workspace $ws6
+bindsym $mod+7 workspace $ws7
+bindsym $mod+8 workspace $ws8
+bindsym $mod+9 workspace $ws9
+bindsym $mod+0 workspace $ws10
+bindsym $mod+Shift+1 move container to workspace $ws1
+bindsym $mod+Shift+2 move container to workspace $ws2
+bindsym $mod+Shift+3 move container to workspace $ws3
+bindsym $mod+Shift+4 move container to workspace $ws4
+bindsym $mod+Shift+5 move container to workspace $ws5
+bindsym $mod+Shift+6 move container to workspace $ws6
+bindsym $mod+Shift+7 move container to workspace $ws7
+bindsym $mod+Shift+8 move container to workspace $ws8
+bindsym $mod+Shift+9 move container to workspace $ws9
+bindsym $mod+Shift+0 move container to workspace $ws10
+
+bindsym $mod+r mode "RESIZE"
+mode "RESIZE" {
+    bindsym h resize shrink width 10 px or 5 ppt
+    bindsym j resize grow height 10 px or 5 ppt
+    bindsym k resize shrink height 10 px or 5 ppt
+    bindsym l resize grow width 10 px or 5 ppt
+    bindsym Left resize shrink width 10 px or 5 ppt
+    bindsym Down resize grow height 10 px or 5 ppt
+    bindsym Up resize shrink height 10 px or 5 ppt
+    bindsym Right resize grow width 10 px or 5 ppt
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+# NIGHTWIRE-GAPS
+bindsym $mod+g mode "GAPS"
+mode "GAPS" {
+    bindsym minus gaps inner current minus 2
+    bindsym equal gaps inner current plus 2
+    bindsym 0 gaps inner current set 0, gaps outer current set 0
+    bindsym 9 gaps inner current set 9, gaps outer current set 3
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+# END NIGHTWIRE-GAPS
+
+# Media keys; missing utilities fail gracefully.
+bindsym XF86AudioRaiseVolume exec --no-startup-id $nw/bin/launch volume-up
+bindsym XF86AudioLowerVolume exec --no-startup-id $nw/bin/launch volume-down
+bindsym XF86AudioMute exec --no-startup-id $nw/bin/launch volume-mute
+bindsym XF86AudioPlay exec --no-startup-id $nw/bin/launch media-play
+bindsym XF86AudioNext exec --no-startup-id $nw/bin/launch media-next
+bindsym XF86AudioPrev exec --no-startup-id $nw/bin/launch media-prev
+bindsym XF86MonBrightnessUp exec --no-startup-id $nw/bin/launch brightness-up
+bindsym XF86MonBrightnessDown exec --no-startup-id $nw/bin/launch brightness-down
+bindsym Print exec --no-startup-id $nw/bin/launch screenshot
+
+# Applications (WM_CLASS can differ; inspect with xprop WM_CLASS).
+assign [class="(?i)^(firefox|firefox-esr|chromium|google-chrome|brave-browser)$"] $ws2
+assign [class="(?i)^(code|codium|geany|qtcreator)$"] $ws3
+assign [class="(?i)^wireshark$"] $ws4
+assign [class="(?i)^(tandem|sipher|trunkmonkey|zoiper)$"] $ws5
+assign [class="(?i)^(wfica|selfservice|citrix.*)$"] $ws6
+assign [class="(?i)^(slack|discord|telegramdesktop|mux|wafflehouse-client)$"] $ws7
+assign [class="(?i)^(virtualbox manager|virt-manager|virtualbox)$"] $ws8
+assign [class="(?i)^(vlc|audacious|rhythmbox)$"] $ws9
+assign [class="(?i)^(thunar|pcmanfm|dolphin)$"] $ws10
+
+for_window [window_role="pop-up"] floating enable
+for_window [window_type="dialog"] floating enable
+for_window [class="(?i)^(pavucontrol|arandr|xmessage)$"] floating enable
+for_window [class="(?i)^pavucontrol$"] resize set 720 480, move position center
+for_window [instance="nightwire-scratch"] floating enable, resize set 900 520, move position center, move scratchpad
+
+exec_always --no-startup-id $nw/bin/session
+
+bar {
+    id nightwire
+    position top
+    status_command $nw/bin/status
+    font pango:DejaVu Sans Mono 9
+    separator_symbol "  /  "
+    workspace_buttons yes
+    strip_workspace_numbers no
+    tray_padding 3
+    colors {
+        background #0c1217
+        statusline #b5c8cf
+        separator #3c535a
+        focused_workspace #44e4a6 #16372e #76f1be
+        active_workspace #2a5159 #172c33 #a9dce8
+        inactive_workspace #19272d #0c1217 #8aa0aa
+        urgent_workspace #ffb45e #422c1f #fff0d9
+        binding_mode #54c8e8 #173540 #d8f6fc
+    }
+}
